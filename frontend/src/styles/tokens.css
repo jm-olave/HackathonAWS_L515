@@ -1,0 +1,32 @@
+:root {
+  /* Palette taken from negodex.com */
+  --bg-page: #f7f5f2;
+  --paper: #ffffff;
+  --sunken: #fcfaf7;
+  --ink: #1b1611;
+  --muted: #6d6660;
+  --line: #e2ded8;
+  --line-2: #cdc7c0;
+
+  --brand: #e8792f;
+  --brand-hover: #cb5f05;
+  --brand-soft: #fff3ed;
+  --brand-subtle: #ffe6d9;
+  --brand-text: #a34b00;
+
+  --rail: #1a202c;
+  --rail-2: #2a323f;
+  --rail-text: #cdc7c0;
+
+  --success: #00734d;
+  --warning: #946700;
+  --danger: #c83438;
+
+  --font-display: 'Fraunces', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --rail-w: 240px;
+}
