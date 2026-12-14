@@ -1,9 +1,10 @@
-export type ViewId = 'pulse' | 'roles' | 'planner' | 'certs'
+export type ViewId = 'pulse' | 'roles' | 'planner' | 'jobs' | 'certs'
 
 const items: { id: ViewId; label: string }[] = [
   { id: 'pulse', label: 'Market Pulse' },
   { id: 'roles', label: 'Role Explorer' },
   { id: 'planner', label: 'Skill Gap Planner' },
+  { id: 'jobs', label: 'Job Postings' },
   { id: 'certs', label: 'Certifications' }
 ]
 

@@ -5,6 +5,7 @@ import { MarketPulse } from './views/MarketPulse'
 import { RoleExplorer } from './views/RoleExplorer'
 import { SkillGapPlanner } from './views/SkillGapPlanner'
 import { Certifications } from './views/Certifications'
+import { Jobs } from './views/Jobs'
 import { dataSet } from './data/market'
 
 const headers: Record<ViewId, { title: string; sub: string }> = {
@@ -19,6 +20,10 @@ const headers: Record<ViewId, { title: string; sub: string }> = {
   planner: {
     title: 'Skill Gap Planner',
     sub: 'Your skills in, a ranked plan out — with the evidence for each step'
+  },
+  jobs: {
+    title: 'Job Postings',
+    sub: 'Every posting the scraper collects — search, filter by place and date, page through the list'
   },
   certs: {
     title: 'Certifications',
@@ -79,6 +84,7 @@ export default function App() {
           {view === 'planner' && (
             <SkillGapPlanner selected={selected} onToggle={toggleSkill} onClear={() => setSelected([])} />
           )}
+          {view === 'jobs' && <Jobs />}
           {view === 'certs' && <Certifications />}
           <p className="footnote">
             SkillSignal · sample data for the demo · dictionary matching plus Amazon Bedrock for ambiguous postings.

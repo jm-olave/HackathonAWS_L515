@@ -15,6 +15,7 @@ follows the team proposal. Swap in API Gateway responses when the AWS side is re
 | **Market Pulse** | What is in demand now? KPI cards, top skills with the 90-day change, AWS vs Azure, salary bands, certifications. |
 | **Role Explorer** | Which skills does a junior role in this family ask for? Six role families, each with a skill profile and a share of postings. |
 | **Skill Gap Planner** | What do I learn next? Pick the skills you have. The app ranks the next three and shows the evidence for each. |
+| **Job Postings** | Which postings are open now? Every posting from the scraper, with search, filters, pages and a link to the ad. |
 | **Certifications** | Which credentials do postings name, and for which roles? |
 
 ## Stack
@@ -40,8 +41,9 @@ frontend/
   src/main.tsx        React root
   src/App.tsx         Shell: rail, top bar, view switch, shared state
   src/components/     Rail.tsx (left navigation), ui.tsx (badges, KPI card, skill rows, sparkline)
-  src/views/          MarketPulse, RoleExplorer, SkillGapPlanner, Certifications
-  src/data/           market.ts: sample data and rankNextSkills()
+  src/views/          MarketPulse, RoleExplorer, SkillGapPlanner, Jobs, Certifications
+  src/data/           market.ts: market sample data and rankNextSkills()
+                      jobs.ts: scraper schema, adapter and the postings list
   src/styles/         tokens.css, base.css, app.css
 design/               The design file as JSON (tokens, pages, boards, components)
 scripts/              render-boards.mjs: turns the design JSON into HTML pages
@@ -59,6 +61,34 @@ shots/                PNGs of the app and of the five design boards
 
 The view shows the two strongest pairings as the reason. A skill that shares a stack with
 what you know moves up, even if it is not the most common skill overall.
+
+## The scraper feed
+
+The teammate's scraper sends one record per posting, keyed by path:
+
+```json
+{
+  "/job/Bogota-Carrera-7/Campaign-Management-Senior-Analyst---Paid-Media_R00378371": {
+    "location": "N/A",
+    "locations": ["Bogota, Carrera 7"],
+    "posted": "Posted 10 Days Ago",
+    "title": "Campaign Management Senior Analyst",
+    "url": "https://accenture.wd103.myworkdayjobs.com/..."
+  }
+}
+```
+
+`src/data/jobs.ts` takes that shape as it is:
+
+- `toListings(feed)` makes one row per posting, with a key, a company from the URL host, and
+  the age in days from the `posted` text.
+- `jobListings` is the list the Job Postings screen reads.
+
+To go live, replace the `feed` object with the API response. Nothing in the view changes.
+
+The screen gives you: a search on titles, a location filter, a posted-date filter, 10 or 25
+rows per page, page buttons, a shown-range count, and one link per row to the original ad.
+Filters reset the page to 1, and the empty state has a clear-filters button.
 
 ## Palette and type
 
@@ -95,17 +125,18 @@ five boards. The boards use real components and instances, not drawings that loo
 | Dashboard — Market Pulse | `shots/design-market-pulse.png` |
 | Role Explorer | `shots/design-role-explorer.png` |
 | Skill Gap Planner | `shots/design-skill-gap-planner.png` |
+| Job Postings | `shots/design-job-postings.png` |
 
 The same screens are open in the Freebuff design artifact `SkillSignal — UI Kit & App Screens`,
 where you can edit them. The JSON is the copy in this repo.
 
 - **Components page** — Button, Badge, KPI card, Panel card, Nav item, and the Sidebar shell.
-- **App screens page** — Market Pulse, Role Explorer, Skill Gap Planner. Each screen holds an
-  instance of the Sidebar shell, so one edit restyles all three.
+- **App screens page** — Market Pulse, Role Explorer, Skill Gap Planner, Job Postings. Each
+  screen holds an instance of the Sidebar shell, so one edit restyles all four.
 
 The sidebar has one main for each screen, as variants: `Shell / Sidebar / Market Pulse`,
-`/ Role Explorer`, `/ Skill Gap Planner`. A variant carries its own active navigation item,
-because an override cannot reach the labels of nested nav-item instances.
+`/ Role Explorer`, `/ Skill Gap Planner`, `/ Job Postings`. A variant carries its own active
+navigation item, because an override cannot reach the labels of nested nav-item instances.
 
 To make the PNGs again after a design change:
 
@@ -115,7 +146,7 @@ node scripts/render-boards.mjs   # writes /tmp/boards/<board>.html
 
 Open each page, set the window to the board size, and take a screenshot. The board sizes are
 1440 × 1240 for the components board, 1440 × 900 for the sidebar board, and 1440 × 1024 for the
-three screens.
+four screens.
 
 ### Components
 
@@ -136,6 +167,14 @@ three screens.
 ### Skill Gap Planner
 
 ![Skill Gap Planner](shots/design-skill-gap-planner.png)
+
+### Job Postings
+
+![Job Postings](shots/design-job-postings.png)
+
+In the app:
+
+![Job Postings in the app](shots/app-job-postings.png)
 
 ## Data and legal notes
 

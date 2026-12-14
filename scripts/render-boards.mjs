@@ -166,7 +166,13 @@ function renderNode(node, ov, replace = null, isInstanceRoot = false, parentLayo
 
   if (type === 'input') {
     const w = src.w === 'fill' ? '100%' : `${src.w || 240}px`
-    return `<div style="display:flex;align-items:center;gap:8px;width:${w};height:38px;padding:0 12px;box-sizing:border-box;background:${T.surface};border:1px solid ${T.border};border-radius:8px;color:${T.muted};font:400 13px 'Inter',sans-serif">
+    if (src.kind === 'select') {
+      return `<div style="display:flex;flex-direction:column;gap:4px;width:${w};flex:none;box-sizing:border-box">
+        ${src.label ? `<span style="font:600 10px 'Inter',sans-serif;letter-spacing:.1em;color:${T.muted}">${esc(src.label)}</span>` : ''}
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;height:35px;padding:0 10px;box-sizing:border-box;background:${T.surface};border:1px solid ${T.border};border-radius:10px;color:${T.text};font:400 13px 'Inter',sans-serif">
+          <span>${esc(src.value || src.placeholder || '')}</span><span style="color:${T.muted};font-size:10px">▾</span></div></div>`
+    }
+    return `<div style="display:flex;align-items:center;gap:8px;width:${w};height:38px;padding:0 12px;box-sizing:border-box;background:${T.surface};border:1px solid ${T.border};border-radius:10px;color:${T.muted};font:400 13px 'Inter',sans-serif">
       ${src.kind === 'search' ? icon('search', 15, T.muted) : ''}<span>${esc(src.placeholder || '')}</span></div>`
   }
 
