@@ -43,7 +43,9 @@ frontend/
   src/views/          MarketPulse, RoleExplorer, SkillGapPlanner, Certifications
   src/data/           market.ts: sample data and rankNextSkills()
   src/styles/         tokens.css, base.css, app.css
-shots/                Screenshots used in this file
+design/               The design file as JSON (tokens, pages, boards, components)
+scripts/              render-boards.mjs: turns the design JSON into HTML pages
+shots/                PNGs of the app and of the five design boards
 ```
 
 ## How the ranking works
@@ -83,8 +85,19 @@ then tables and panels.
 
 ## Design file
 
-The component library and the three app screens live in the SkillSignal design artifact
-`SkillSignal — UI Kit & App Screens`, built with real components and instances.
+The design is one file: `design/skillsignal.design.json`. It holds the tokens, two pages and
+five boards. The boards use real components and instances, not drawings that look alike.
+
+| Board | PNG |
+| :-- | :-- |
+| UI Kit — Components | `shots/design-components.png` |
+| UI Kit — Sidebar | `shots/design-sidebar.png` |
+| Dashboard — Market Pulse | `shots/design-market-pulse.png` |
+| Role Explorer | `shots/design-role-explorer.png` |
+| Skill Gap Planner | `shots/design-skill-gap-planner.png` |
+
+The same screens are open in the Freebuff design artifact `SkillSignal — UI Kit & App Screens`,
+where you can edit them. The JSON is the copy in this repo.
 
 - **Components page** — Button, Badge, KPI card, Panel card, Nav item, and the Sidebar shell.
 - **App screens page** — Market Pulse, Role Explorer, Skill Gap Planner. Each screen holds an
@@ -93,6 +106,36 @@ The component library and the three app screens live in the SkillSignal design a
 The sidebar has one main for each screen, as variants: `Shell / Sidebar / Market Pulse`,
 `/ Role Explorer`, `/ Skill Gap Planner`. A variant carries its own active navigation item,
 because an override cannot reach the labels of nested nav-item instances.
+
+To make the PNGs again after a design change:
+
+```bash
+node scripts/render-boards.mjs   # writes /tmp/boards/<board>.html
+```
+
+Open each page, set the window to the board size, and take a screenshot. The board sizes are
+1440 × 1240 for the components board, 1440 × 900 for the sidebar board, and 1440 × 1024 for the
+three screens.
+
+### Components
+
+![UI kit — components](shots/design-components.png)
+
+### Sidebar variants
+
+![UI kit — sidebar](shots/design-sidebar.png)
+
+### Market Pulse
+
+![Market Pulse](shots/design-market-pulse.png)
+
+### Role Explorer
+
+![Role Explorer](shots/design-role-explorer.png)
+
+### Skill Gap Planner
+
+![Skill Gap Planner](shots/design-skill-gap-planner.png)
 
 ## Data and legal notes
 
